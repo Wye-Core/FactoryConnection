@@ -45,6 +45,27 @@ pageextension 50110 GenJnlExt extends "General Journal"
                     CurrPage.Update();
                 end;
             }
+
+            action(UpdateJournalPayToVendor)
+            {
+                Caption = 'Update Bill-to/Pay-to No.';
+                ApplicationArea = All;
+                Image = UpdateDescription;
+                ToolTip = 'Run the vendor Bill-to/Pay-to No. update report with the current journal template and batch preselected.';
+
+                trigger OnAction()
+                var
+                    GenJournalLine: Record "Gen. Journal Line";
+                begin
+                    CurrPage.SaveRecord();
+                    Rec.TestField("Journal Template Name");
+                    Rec.TestField("Journal Batch Name");
+                    GenJournalLine.SetRange("Journal Template Name", Rec."Journal Template Name");
+                    GenJournalLine.SetRange("Journal Batch Name", Rec."Journal Batch Name");
+                    Report.RunModal(Report::"FC Update Journal Pay-to No.", true, false, GenJournalLine);
+                    CurrPage.Update(false);
+                end;
+            }
         }
     }
 
