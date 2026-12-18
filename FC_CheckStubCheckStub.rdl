@@ -613,7 +613,8 @@
  + Replace(Replace(Cstr(Last(Fields!dhbStubBuyFromVendorName7.Value)), "&amp;", "&amp;amp;"), Chr(177), "&amp;plusmn;") + Chr(177)
  + Replace(Replace(Cstr(Last(Fields!dhbStubBuyFromVendorName8.Value)), "&amp;", "&amp;amp;"), Chr(177), "&amp;plusmn;") + Chr(177)
  + Replace(Replace(Cstr(Last(Fields!dhbStubBuyFromVendorName9.Value)), "&amp;", "&amp;amp;"), Chr(177), "&amp;plusmn;") + Chr(177)
- + Replace(Replace(Cstr(Last(Fields!dhbStubBuyFromVendorName10.Value)), "&amp;", "&amp;amp;"), Chr(177), "&amp;plusmn;")</Value>
+ + Replace(Replace(Cstr(Last(Fields!dhbStubBuyFromVendorName10.Value)), "&amp;", "&amp;amp;"), Chr(177), "&amp;plusmn;") + Chr(177)
+ + IIf(IsNothing(Last(Fields!dhbWetSignatureRequired.Value)), "1", IIf(Last(Fields!dhbWetSignatureRequired.Value), "1", "0"))</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>Red</Color>
@@ -1353,7 +1354,7 @@
               <Width>2.74322in</Width>
               <ZIndex>16</ZIndex>
               <Visibility>
-                <Hidden>=iif(ReportItems!CheckStyle.Value = 0, false, true)</Hidden>
+                <Hidden>=ReportItems!CheckStyle.Value &lt;&gt; 0 Or Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "0"</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
@@ -1507,7 +1508,7 @@
               <Width>2.76022in</Width>
               <ZIndex>23</ZIndex>
               <Visibility>
-                <Hidden>=iif(ReportItems!CheckStyle.Value = 0, true, false)</Hidden>
+                <Hidden>=ReportItems!CheckStyle.Value = 0 Or Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "0"</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
@@ -3644,7 +3645,7 @@
               <Width>2.74322in</Width>
               <ZIndex>108</ZIndex>
               <Visibility>
-                <Hidden>=iif(ReportItems!CheckStyle.Value = 0, false, true)</Hidden>
+                <Hidden>=ReportItems!CheckStyle.Value &lt;&gt; 0 Or Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "0"</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
@@ -3659,7 +3660,7 @@
               <Width>2.76022in</Width>
               <ZIndex>109</ZIndex>
               <Visibility>
-                <Hidden>=iif(ReportItems!CheckStyle.Value = 0, true, false)</Hidden>
+                <Hidden>=ReportItems!CheckStyle.Value = 0 Or Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "0"</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
@@ -4345,6 +4346,9 @@ cDjdapsr8X2ZpXvKrJdZlFjzWefwWzuRu1dB/aut40ZkgKCZwrG4gIc0wTlOBya73mlFSzw0mYtQ23NQ
         </Field>
         <Field Name="dhbSig_2">
           <DataField>dhbSig_2</DataField>
+        </Field>
+        <Field Name="dhbWetSignatureRequired">
+          <DataField>dhbWetSignatureRequired</DataField>
         </Field>
         <Field Name="dhbStubAppliesToDocNo1">
           <DataField>dhbStubAppliesToDocNo1</DataField>

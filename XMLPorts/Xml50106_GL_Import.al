@@ -25,25 +25,6 @@ xmlport 50106 GL_Import
                 //textelement(dhbBalAccountNo) { }
 
 
-                trigger OnBeforeInsertRecord()
-                begin
-
-                    //dhbPostingDatetxt := '';
-                    // dhbDocumentNo := '';
-                    //dhbAccountNo := '';
-                    //dhbDepartmentCode := '';
-                    //dhbDescription := '';
-                    // dhbAmounttxt := '';
-                    //dhbBalAccountNo := '';
-                    dhbLen := StrLen(dhbDepartmentCode);
-                    IF dhbLen < 3 Then begin
-                        for Cnt := 1 to 3 - dhbLen Do begin
-                            dhbDepartmentCode := '0' + dhbDepartmentCode;
-                        end;
-                    end;
-
-                end;
-
                 trigger OnAfterInsertRecord()
                 begin
 
@@ -63,7 +44,17 @@ xmlport 50106 GL_Import
                         dhbGenJnlLine.VALIDATE("Document No.", dhbDocumentNo);
                         dhbGenJnlLine.VALIDATE("Posting Date", dhbPostingDate);
                         dhbGenJnlLine.VALIDATE(Amount, dhbAmount);
-                        dhbGenJnlLine.VALIDATE("Shortcut Dimension 1 Code", dhbDepartmentCode);
+                        while StrLen(dhbDepartmentCode) < 3 do
+                            dhbDepartmentCode := '0' + dhbDepartmentCode;
+                        if Evaluate(dhbDepartmentNo, dhbDepartmentCode) and (dhbDepartmentNo >= 1) and (dhbDepartmentNo <= 899) OR (dhbDepartmentNo = 000) then begin
+                            while StrLen(dhbDepartmentCode) < 3 do
+                                dhbDepartmentCode := '0' + dhbDepartmentCode;
+                            dhbGenJnlLine.Validate("Shortcut Dimension 1 Code", dhbDepartmentCode);
+                        end else
+                            IF dhbDepartmentCode = '000' then
+                                dhbGenJnlLine.Validate("Shortcut Dimension 1 Code", '000')
+                            else
+                                dhbGenJnlLine.Validate("Shortcut Dimension 2 Code", dhbDepartmentCode);
                         dhbGenJnlLine.Validate("Source Code", 'GENJNL');
                         //IF (dhbBalAccountNo <> '') THEN BEGIN
                         //    dhbGenJnlLine."Bal. Account Type" := dhbGenJnlLine."Bal. Account Type"::"G/L Account";
@@ -84,8 +75,7 @@ xmlport 50106 GL_Import
         dhbGenJnlLine: Record "Gen. Journal Line";
         dhbAmount: Decimal;
         dhbPostingDate: Date;
-        dhbLen: Integer;
-        Cnt: Integer;
+        dhbDepartmentNo: Integer;
 
     procedure GetJnlInfo(dhbPassJournalTemplate: Code[10]; dhbPassJournalBatch: Code[10])
     begin

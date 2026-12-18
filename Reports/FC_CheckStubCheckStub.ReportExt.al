@@ -18,6 +18,7 @@ reportextension 50100 "FC Check Stub Check Stub" extends "Check (Stub/Check/Stub
         }
         add(PrintCheck)
         {
+            column(dhbWetSignatureRequired; WetSignatureRequired) { }
             column(dhbStubAppliesToDocNo1; StubAppliesToDocNo[1]) { }
             column(dhbStubAppliesToDocNo2; StubAppliesToDocNo[2]) { }
             column(dhbStubAppliesToDocNo3; StubAppliesToDocNo[3]) { }
@@ -107,6 +108,14 @@ reportextension 50100 "FC Check Stub Check Stub" extends "Check (Stub/Check/Stub
                 for StubLineIndex := 1 to ArrayLen(StubAppliesToDocNo) do
                     Stub2PostingDesc[StubLineIndex] := StubAppliesToDocNo[StubLineIndex];
             end;
+
+            trigger OnAfterAfterGetRecord()
+            begin
+                WetSignatureRequired :=
+                    (GenJnlLine."Bal. Account Type" = GenJnlLine."Bal. Account Type"::"Bank Account") and
+                    (((GenJnlLine."Bal. Account No." = 'UCB-GO') and (TotalLineAmount > 200000)) or
+                     ((GenJnlLine."Bal. Account No." = 'UCB-FC') and (TotalLineAmount > 50000)));
+            end;
         }
     }
     rendering
@@ -125,6 +134,7 @@ reportextension 50100 "FC Check Stub Check Stub" extends "Check (Stub/Check/Stub
         StubBuyFromVendorName: array[10] of Text[100];
         BuyFromVendorNameCaptionLbl: Label 'Buy-from Vendor Name';
         HasGroupedJournalLine: Boolean;
+        WetSignatureRequired: Boolean;
         dhbSig_1: text[5];
         dhbSig_2: text[5];
 
