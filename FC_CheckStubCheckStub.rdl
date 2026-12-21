@@ -614,7 +614,7 @@
  + Replace(Replace(Cstr(Last(Fields!dhbStubBuyFromVendorName8.Value)), "&amp;", "&amp;amp;"), Chr(177), "&amp;plusmn;") + Chr(177)
  + Replace(Replace(Cstr(Last(Fields!dhbStubBuyFromVendorName9.Value)), "&amp;", "&amp;amp;"), Chr(177), "&amp;plusmn;") + Chr(177)
  + Replace(Replace(Cstr(Last(Fields!dhbStubBuyFromVendorName10.Value)), "&amp;", "&amp;amp;"), Chr(177), "&amp;plusmn;") + Chr(177)
- + IIf(IsNothing(Last(Fields!dhbWetSignatureRequired.Value)), "1", IIf(Last(Fields!dhbWetSignatureRequired.Value), "1", "0"))</Value>
+ + IIf(IsNothing(Last(Fields!dhbWetSignatureRequired.Value)), "1", IIf(Last(Fields!dhbWetSignatureRequired.Value), "1", "0")) + CStr(Last(Fields!CheckStyleIndex.Value))</Value>
                                   <Style>
                                     <FontSize>7pt</FontSize>
                                     <Color>Red</Color>
@@ -1354,7 +1354,7 @@
               <Width>2.74322in</Width>
               <ZIndex>16</ZIndex>
               <Visibility>
-                <Hidden>=ReportItems!CheckStyle.Value &lt;&gt; 0 Or Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "0"</Hidden>
+                <Hidden>=Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "00"</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
@@ -1508,7 +1508,7 @@
               <Width>2.76022in</Width>
               <ZIndex>23</ZIndex>
               <Visibility>
-                <Hidden>=ReportItems!CheckStyle.Value = 0 Or Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "0"</Hidden>
+                <Hidden>=Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "01"</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
@@ -3645,7 +3645,7 @@
               <Width>2.74322in</Width>
               <ZIndex>108</ZIndex>
               <Visibility>
-                <Hidden>=ReportItems!CheckStyle.Value &lt;&gt; 0 Or Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "0"</Hidden>
+                <Hidden>=Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "00"</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
@@ -3660,7 +3660,7 @@
               <Width>2.76022in</Width>
               <ZIndex>109</ZIndex>
               <Visibility>
-                <Hidden>=ReportItems!CheckStyle.Value = 0 Or Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "0"</Hidden>
+                <Hidden>=Choose(126, Split(CStr(ReportItems!FooterInfo.Value), Chr(177))) &lt;&gt; "01"</Hidden>
               </Visibility>
               <DataElementOutput>NoOutput</DataElementOutput>
               <Style />
